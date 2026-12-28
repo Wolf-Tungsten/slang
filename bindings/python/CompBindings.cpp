@@ -57,6 +57,7 @@ void registerCompilation(py::module_& m) {
         .value("DisableInstanceCaching", CompilationFlags::DisableInstanceCaching)
         .value("DisallowRefsToUnknownInstances", CompilationFlags::DisallowRefsToUnknownInstances)
         .value("AllowUnnamedGenerate", CompilationFlags::AllowUnnamedGenerate)
+        .value("AllowVirtualArgNameMismatch", CompilationFlags::AllowVirtualArgNameMismatch)
         .finalize();
 
     py::classh<CompilationOptions>(m, "CompilationOptions")

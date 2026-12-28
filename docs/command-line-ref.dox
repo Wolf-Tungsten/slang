@@ -475,6 +475,13 @@ be set and some warnings will be silenced to mimic the given tool as closely as 
 Supported values are 'vcs' to match compatibility with Synopsys VCS, and 'all' to enable
 all possible compatibility options included with slang.
 
+`--allow-virtual-arg-name-mismatch`
+
+Warn when an overriding virtual method renames a formal argument. Argument count,
+type, direction and the presence of default values must still match. Both
+`--compat vcs` and `--compat all` enable this option. The warning is controlled
+by `-Wvirtual-arg-name-mismatch`.
+
 `--allow-use-before-declare`
 
 Don't issue an error if an identifier is used before its declaration. This is not allowed in

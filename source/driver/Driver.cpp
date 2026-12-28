@@ -50,7 +50,8 @@ using namespace analysis;
     CompilationFlags::AllowRecursiveImplicitCall, \
     CompilationFlags::AllowBareValParamAssignment, \
     CompilationFlags::AllowSelfDeterminedStreamConcat, \
-    CompilationFlags::AllowMergingAnsiPorts
+    CompilationFlags::AllowMergingAnsiPorts, \
+    CompilationFlags::AllowVirtualArgNameMismatch
 
 static constexpr auto vcsCompFlags = {VCS_COMP_FLAGS};
 static constexpr auto allCompFlags = {
@@ -243,6 +244,8 @@ void Driver::addStandardArgs() {
     addCompFlag(CompilationFlags::AllowUnnamedGenerate, "--allow-genblk-reference",
                 "Allow references to unnamed generate blocks via their external names "
                 "(e.g. genblk1)");
+    addCompFlag(CompilationFlags::AllowVirtualArgNameMismatch, "--allow-virtual-arg-name-mismatch",
+                "Warn instead of rejecting renamed virtual method arguments");
 
     cmdLine.add("--top", options.topModules,
                 "One or more top-level modules to instantiate "

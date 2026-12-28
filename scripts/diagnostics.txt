@@ -386,6 +386,7 @@ error VirtualVisibilityMismatch "virtual method '{}' is '{}' but declared '{}' i
 error VirtualReturnMismatch "return type {} of virtual method '{}' does not match {} declared in its superclass"
 error VirtualArgCountMismatch "virtual method '{}' has different number of arguments from its superclass method"
 error VirtualArgNameMismatch "virtual method argument name '{}' doesn't match '{}' given in its superclass method"
+warning virtual-arg-name-mismatch VirtualArgNameMismatchWarn "virtual method argument name '{}' doesn't match '{}' given in its superclass method"
 error VirtualArgTypeMismatch "virtual method argument '{}' is of type {} which differs from {} given in its superclass method"
 error VirtualArgNoParentDefault "virtual method argument '{}' provides a default value but its superclass method argument does not"
 error VirtualArgNoDerivedDefault "virtual method argument '{}' does not provide a default value but its superclass method argument does"
@@ -1208,6 +1209,7 @@ warning unknown-warning-option UnknownWarningOption "unknown warning option '{}'
 // The default group is the set of warnings that are enabled by default.
 
 group default = { real-underflow real-overflow vector-overflow int-overflow unconnected-port
+                  virtual-arg-name-mismatch
                   unconnected-unnamed-port redef-macro unknown-pragma unknown-warning-option
                   extra-pragma-args expected-diag-arg unknown-diag-arg pragma-diag-level explicit-static
                   static-skipped elem-not-found dynarray-index dynarray-range queue-range empty-queue

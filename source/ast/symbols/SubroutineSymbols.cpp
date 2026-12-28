@@ -519,14 +519,17 @@ void SubroutineSymbol::checkVirtualMethodMatch(const Scope& scope,
 
     for (auto di = derivedMethod.arguments.begin(), pi = parentArgs.begin();
          di != derivedMethod.arguments.end(); di++, pi++) {
-        // Names must be identical.
         const FormalArgumentSymbol* da = *di;
         const FormalArgumentSymbol* pa = *pi;
         if (da->name != pa->name && !da->name.empty() && !pa->name.empty()) {
-            auto& diag = scope.addDiag(diag::VirtualArgNameMismatch, da->location);
+            const bool allow = scope.getCompilation().hasFlag(
+                CompilationFlags::AllowVirtualArgNameMismatch);
+            auto code = allow ? diag::VirtualArgNameMismatchWarn : diag::VirtualArgNameMismatch;
+            auto& diag = scope.addDiag(code, da->location);
             diag << da->name << pa->name;
             diag.addNote(diag::NoteDeclarationHere, pa->location);
-            return;
+            if (!allow)
+                return;
         }
 
         // Types must match.
