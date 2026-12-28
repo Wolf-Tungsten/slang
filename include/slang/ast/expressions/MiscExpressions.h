@@ -24,6 +24,10 @@ public:
     /// The symbol referred to by name.
     const ValueSymbol& symbol;
 
+    /// For a virtual interface access, the handle selecting the actual instance.
+    /// 'symbol' belongs to the type's placeholder instance.
+    const Expression* virtualInterface = nullptr;
+
     bool requireLValueImpl(const ASTContext& context, SourceLocation location,
                            bitmask<AssignFlags> flags) const;
 
@@ -133,6 +137,9 @@ public:
     /// Information about the path used to refer to the symbol,
     /// if this expression was created via hierarchical reference.
     HierarchicalReference hierRef;
+
+    /// Receiver of a clocking block event selected through a virtual interface.
+    const Expression* virtualInterface = nullptr;
 
     ArbitrarySymbolExpression(const Scope& scope, const Symbol& symbol, const Type& type,
                               const HierarchicalReference* hierRef, SourceRange sourceRange);

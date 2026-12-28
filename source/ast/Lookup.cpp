@@ -70,6 +70,7 @@ bool LookupResult::hasError() const {
 
 void LookupResult::clear() {
     found = nullptr;
+    virtualInterface = nullptr;
     systemSubroutine = nullptr;
     upwardCount = 0;
     flags = LookupResultFlags::None;
@@ -323,6 +324,7 @@ bool lookupDownward(std::span<const NamePlusLoc> nameParts, NameComponents name,
                     auto& type = symbol->as<ValueSymbol>().getType();
                     if (type.isVirtualInterface()) {
                         isVirtualIface = true;
+                        result.virtualInterface = symbol;
                         context.getCompilation().noteReference(*symbol);
                         symbol = getVirtualInterfaceTarget(type, context, name.range);
                         return false;

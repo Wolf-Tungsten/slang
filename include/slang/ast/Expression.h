@@ -376,7 +376,7 @@ protected:
         Compilation& compilation, LookupResult& result, SourceRange sourceRange,
         const syntax::InvocationExpressionSyntax* invocation,
         const syntax::ArrayOrRandomizeMethodExpressionSyntax* withClause,
-        const ASTContext& context);
+        const ASTContext& context, const Expression* virtualInterface = nullptr);
 
     static Expression& bindSelectExpression(Compilation& compilation,
                                             const syntax::ElementSelectExpressionSyntax& syntax,

@@ -168,6 +168,9 @@ struct SLANG_EXPORT LookupResult {
     /// Note that there can still be errors even if a symbol is found.
     const Symbol* found = nullptr;
 
+    /// The handle used to enter a virtual interface during dotted lookup.
+    const Symbol* virtualInterface = nullptr;
+
     /// If the lookup found a system subroutine, a pointer to it is returned here
     /// and the @a found field will be nullptr.
     const SystemSubroutine* systemSubroutine = nullptr;

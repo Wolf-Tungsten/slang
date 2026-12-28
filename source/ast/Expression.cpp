@@ -1064,7 +1064,8 @@ Expression& Expression::bindLookupResult(Compilation& comp, LookupResult& result
                                          SourceRange sourceRange,
                                          const InvocationExpressionSyntax* invocation,
                                          const ArrayOrRandomizeMethodExpressionSyntax* withClause,
-                                         const ASTContext& context) {
+                                         const ASTContext& context,
+                                         const Expression* virtualInterface) {
     const Symbol* symbol = result.found;
     if (!symbol)
         return badExpr(comp, nullptr);
@@ -1114,13 +1115,18 @@ Expression& Expression::bindLookupResult(Compilation& comp, LookupResult& result
         }
     }
 
+    if (!virtualInterface && result.virtualInterface)
+        virtualInterface = comp.emplace<NamedValueExpression>(
+            result.virtualInterface->as<ValueSymbol>(), sourceRange);
+
     Expression* expr;
     switch (symbol->kind) {
         case SymbolKind::Subroutine: {
             SLANG_ASSERT(result.selectors.empty());
             SourceRange callRange = invocation ? invocation->sourceRange() : sourceRange;
-            expr = &CallExpression::fromLookup(comp, &symbol->as<SubroutineSymbol>(), nullptr,
-                                               invocation, withClause, callRange, context);
+            expr = &CallExpression::fromLookup(comp, &symbol->as<SubroutineSymbol>(),
+                                               virtualInterface, invocation, withClause, callRange,
+                                               context);
             invocation = nullptr;
             withClause = nullptr;
             break;
@@ -1166,6 +1172,11 @@ Expression& Expression::bindLookupResult(Compilation& comp, LookupResult& result
         }
     }
 
+    if (virtualInterface && ValueExpressionBase::isKind(expr->kind))
+        expr->as<ValueExpressionBase>().virtualInterface = virtualInterface;
+    else if (virtualInterface && expr->kind == ExpressionKind::ArbitrarySymbol)
+        expr->as<ArbitrarySymbolExpression>().virtualInterface = virtualInterface;
+
     // Drill down into member accesses.
     for (size_t i = 0; i < result.selectors.size(); i++) {
         auto& selector = result.selectors[i];
@@ -1184,7 +1195,7 @@ Expression& Expression::bindLookupResult(Compilation& comp, LookupResult& result
                     return badExpr(comp, expr);
 
                 return bindLookupResult(comp, nextResult, sourceRange, invocation, withClause,
-                                        context);
+                                        context, expr);
             }
 
             if (i == result.selectors.size() - 1) {

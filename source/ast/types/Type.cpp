@@ -944,8 +944,8 @@ std::string Type::toString() const {
 }
 
 size_t Type::hash() const {
-    size_t h = size_t(kind);
     auto& ct = getCanonicalType();
+    size_t h = size_t(ct.kind);
     if (ct.isScalar()) {
         auto sk = ct.as<ScalarType>().scalarKind;
         if (sk == ScalarType::Reg)
@@ -986,8 +986,11 @@ size_t Type::hash() const {
     }
     else if (ct.kind == SymbolKind::VirtualInterfaceType) {
         auto& vi = ct.as<VirtualInterfaceType>();
-        hash_combine(h, &vi.iface);
-        hash_combine(h, vi.modport);
+        // Each occurrence can have a distinct placeholder instance. isMatching()
+        // compares definitions and modport names, then checks parameter values.
+        hash_combine(h, &vi.iface.getDefinition());
+        if (vi.modport)
+            hash_combine(h, vi.modport->name);
     }
     else {
         h = (size_t)slang::hash<const Type*>()(&ct);
